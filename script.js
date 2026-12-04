@@ -1,4 +1,3 @@
-
 // ======================================
 // 1. MOBILE NAVIGATION MENU
 // ======================================
@@ -18,7 +17,7 @@ menuToggle.addEventListener("click", () => {
     );
 });
 
-// Close menu after clicking a navigation link
+// Close menu after clicking a link
 
 navItems.forEach((link) => {
     link.addEventListener("click", () => {
@@ -89,21 +88,20 @@ backToTop.addEventListener("click", () => {
 
 
 // ======================================
-// 4. CONTACT FORM VALIDATION
+// 4. CONTACT FORM
 // ======================================
 
+// Your real Gmail address
+const portfolioEmail = "shekhardhumal0012@gmail.com";
+
 const contactForm = document.getElementById("contactForm");
-
 const formNote = document.getElementById("formNote");
-
-// Replace with your real email address
-const portfolioEmail = "YOUR_EMAIL@example.com";
 
 contactForm.addEventListener("submit", (event) => {
 
     event.preventDefault();
 
-    // Check required fields
+    // Validate form
     if (!contactForm.checkValidity()) {
         contactForm.reportValidity();
         return;
@@ -116,39 +114,42 @@ contactForm.addEventListener("submit", (event) => {
 
     const message = document.getElementById("message").value.trim();
 
-    // Validate empty fields
+    // Check empty fields
     if (!name || !email || !message) {
 
         formNote.textContent =
-            "Please complete all fields before continuing.";
+            "Please complete all fields.";
 
         return;
     }
 
-    // Check email configuration
-    if (portfolioEmail === "YOUR_EMAIL@example.com") {
-
-        formNote.textContent =
-            "Please add your real email address in script.js and index.html.";
-
-        return;
-    }
-
-    // Prepare email
+    // Prepare email subject
     const subject = encodeURIComponent(
-        `Portfolio contact from ${name}`
+        `Portfolio Contact from ${name}`
     );
 
+    // Prepare email body
     const body = encodeURIComponent(
-        `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`
+        `Hello Shekhar,
+
+Name: ${name}
+Email: ${email}
+
+Message:
+${message}
+
+Regards,
+${name}`
     );
 
-    // Open default email application
-    window.location.href =
+    // Open Gmail or default email application
+    const mailtoLink =
         `mailto:${portfolioEmail}?subject=${subject}&body=${body}`;
 
+    window.location.href = mailtoLink;
+
     formNote.textContent =
-        "Your email application should open with the message prepared.";
+        "Your email application should open with your message prepared.";
 
 });
 
